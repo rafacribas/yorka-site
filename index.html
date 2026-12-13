@@ -2,50 +2,199 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="SOUVENIRS by YORKA STUDIO. Explore the lookbook and shop the collection." />
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <link rel="preload" as="image" href="soon.webp" />
-  <title>YORKA STUDIO</title>
+  <link rel="preload" as="image" href="media/poster-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="media/poster-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <title>SOUVENIRS — YORKA STUDIO</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     html, body { height: 100%; }
 
     body {
-      background-color: #F54608;
-      background-image: url("soon.webp");
-      background-image: image-set(
-        url("soon.webp") type("image/webp")
-      );
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      height: 100vh;
-      width: 100vw;
-      position: relative;
+      background: #665640;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
       overflow: hidden;
+    }
+
+    main {
+      position: relative;
+      height: 100vh;
+      height: 100dvh;
+      isolation: isolate;
+    }
+
+    .background, .background img, video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .background { z-index: -2; }
+    video { z-index: -1; opacity: 0; }
+
+    h1 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 66%;
+      transform: translate(-50%, -50%);
+      line-height: 0;
+    }
+
+    h1 img { width: 100%; height: auto; }
+
+    nav {
+      position: absolute;
+      bottom: max(8.5%, env(safe-area-inset-bottom));
+      left: 17%;
+      width: 66%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+      font-size: clamp(16px, 4.25vw, 30px);
+      font-weight: 400;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 6px;
+    }
+
+    #playback {
+      position: absolute;
+      bottom: 17.5%;
+      left: calc(50% - 22px);
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: rgb(255 255 255 / 65%);
+      cursor: pointer;
+    }
+
+    #playback::before {
+      content: "";
+      display: block;
+      width: 7px;
+      height: 20px;
+      margin: auto;
+      border-inline: 4px solid currentColor;
+      box-sizing: content-box;
+    }
+
+    #playback[data-paused="true"]::before {
+      width: 0;
+      height: 0;
+      border: 10px solid transparent;
+      border-right: 0;
+      border-left: 15px solid currentColor;
+    }
+
+    @media (min-width: 768px) {
+      h1 { width: 27.5%; }
+      nav { left: 38.3%; width: 23.4%; bottom: 12.7%; }
+      nav a { font-size: clamp(14px, 1.45vw, 28px); }
+      #playback { bottom: 20%; }
     }
 
     body::after {
       content: "";
       position: fixed;
       inset: 0;
-      background-image: url("soprano.jpeg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       opacity: 0;
+      z-index: 10;
       pointer-events: none;
       transition: opacity 1s ease;
     }
 
     body.soprano-active::after {
+      background-image: url("soprano.jpeg");
       opacity: 1;
     }
   </style>
 </head>
 <body>
+  <main>
+    <picture class="background" aria-hidden="true">
+      <source media="(min-width: 768px)" srcset="media/poster-desktop.webp" />
+      <img id="poster" src="media/poster-mobile.webp" alt="" fetchpriority="high" />
+    </picture>
+    <video autoplay loop muted playsinline preload="none" aria-hidden="true" disablepictureinpicture hidden></video>
+    <h1><img src="media/souvenirs.webp" width="703" height="51" alt="SOUVENIRS" /></h1>
+    <button id="playback" type="button" aria-label="Play background video" data-paused="true" hidden></button>
+    <nav aria-label="Collection">
+      <a href="lookbook.html">LOOKBOOK</a>
+      <a role="link" aria-disabled="true">SHOP</a>
+    </nav>
+  </main>
   <script>
+    const video = document.querySelector("video");
+    const playback = document.querySelector("#playback");
+    const desktop = matchMedia("(min-width: 768px)");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    const loadVideo = () => {
+      video.hidden = true;
+      video.style.opacity = 0;
+      playback.hidden = true;
+      if (reducedMotion.matches || navigator.connection?.saveData) {
+        video.removeAttribute("src");
+        video.load();
+        return;
+      }
+      video.hidden = false;
+      video.src = `media/landing-${desktop.matches ? "desktop" : "mobile"}.mp4`;
+      video.play().catch(() => {
+        updatePlayback();
+        playback.hidden = video.hidden || Boolean(video.error);
+      });
+    };
+
+    const updatePlayback = () => {
+      playback.dataset.paused = video.paused;
+      playback.setAttribute("aria-label", `${video.paused ? "Play" : "Pause"} background video`);
+    };
+
+    video.addEventListener("playing", () => {
+      video.hidden = false;
+      video.style.opacity = 1;
+      playback.hidden = false;
+    });
+    video.addEventListener("play", updatePlayback);
+    video.addEventListener("pause", updatePlayback);
+    video.addEventListener("error", () => {
+      video.hidden = true;
+      playback.hidden = true;
+    });
+    playback.addEventListener("click", () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    desktop.addEventListener("change", loadVideo);
+    reducedMotion.addEventListener("change", loadVideo);
+    document.querySelector("#poster").decode().catch(() => {}).then(loadVideo);
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -54,7 +203,7 @@
   </script>
   <script>
     (() => {
-      const target = "soprano";
+      const target = "sopranos";
       let buffer = "";
       let hideTimer = null;
 
