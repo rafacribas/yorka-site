@@ -7,8 +7,10 @@ function updateParallax() {
   frame = null;
   for (const element of parallaxElements) {
     const bounds = element.parentElement.getBoundingClientRect();
-    const limit = bounds.width * 0.15;
-    const offset = Math.max(-limit, Math.min(limit, (innerHeight / 2 - bounds.top - bounds.height / 2) * 0.35));
+    const isText = element.matches('.interlude p');
+    const limit = bounds.width * (isText ? 0.25 : 0.15);
+    const strength = isText ? 0.65 : 0.35;
+    const offset = Math.max(-limit, Math.min(limit, (innerHeight / 2 - bounds.top - bounds.height / 2) * strength));
     element.style.transform = `translateY(${offset}px)`;
   }
 }
