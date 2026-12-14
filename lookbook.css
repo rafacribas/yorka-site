@@ -60,6 +60,8 @@ img { display: block; width: 100%; height: auto; }
   line-height: 1.2;
 }
 
+.interlude p { margin: 0; will-change: transform; }
+
 .drawing {
   position: absolute;
   pointer-events: none;
@@ -85,5 +87,5 @@ img { display: block; width: 100%; height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawing { will-change: auto; }
+  .drawing, .interlude p { will-change: auto; }
 }

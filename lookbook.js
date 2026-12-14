@@ -1,27 +1,27 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const drawings = [...document.querySelectorAll('.drawing')];
+const parallaxElements = [...document.querySelectorAll('.drawing, .interlude p')];
 let lenis;
 let frame;
 
-function updateDrawings() {
+function updateParallax() {
   frame = null;
-  for (const drawing of drawings) {
-    const bounds = drawing.parentElement.getBoundingClientRect();
+  for (const element of parallaxElements) {
+    const bounds = element.parentElement.getBoundingClientRect();
     const limit = bounds.width * 0.15;
     const offset = Math.max(-limit, Math.min(limit, (innerHeight / 2 - bounds.top - bounds.height / 2) * 0.35));
-    drawing.style.transform = `translateY(${offset}px)`;
+    element.style.transform = `translateY(${offset}px)`;
   }
 }
 
 function requestUpdate() {
-  if (!reducedMotion.matches && !frame) frame = requestAnimationFrame(updateDrawings);
+  if (!reducedMotion.matches && !frame) frame = requestAnimationFrame(updateParallax);
 }
 
 function setupMotion() {
   lenis?.destroy();
   if (frame) cancelAnimationFrame(frame);
   frame = null;
-  drawings.forEach(drawing => { drawing.style.transform = ''; });
+  parallaxElements.forEach(element => { element.style.transform = ''; });
   if (reducedMotion.matches) return;
   lenis = window.Lenis ? new Lenis({
     autoRaf: true,
