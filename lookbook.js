@@ -8,8 +8,8 @@ function updateParallax() {
   for (const element of parallaxElements) {
     const bounds = element.parentElement.getBoundingClientRect();
     const isText = element.matches('.interlude p');
-    const limit = bounds.width * (isText ? 0.25 : 0.15);
-    const strength = isText ? 0.65 : 0.35;
+    const limit = bounds.width * (isText ? 0.6 : 0.15);
+    const strength = isText ? 0.9 : 0.35;
     const offset = Math.max(-limit, Math.min(limit, (innerHeight / 2 - bounds.top - bounds.height / 2) * strength));
     element.style.transform = `translateY(${offset}px)`;
   }

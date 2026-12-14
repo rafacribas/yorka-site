@@ -54,8 +54,10 @@ img { display: block; width: 100%; height: auto; }
 .portrait { width: 46.47%; justify-self: center; }
 
 .interlude {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  padding-block: 19vw;
+  padding-block: 16vw;
   font-size: clamp(10px, 1.08vw, 18px);
   line-height: 1.2;
 }
