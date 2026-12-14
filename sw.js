@@ -1,7 +1,7 @@
-const CACHE_NAME = "yorka-static-v2";
+const CACHE_NAME = "yorka-static-v3";
 const ASSETS = [
   "index.html",
-  "lookbook.html",
+  "/lookbook",
   "media/souvenirs.webp"
 ];
 
