@@ -28,8 +28,6 @@ function setupMotion() {
     duration: 1.5,
     easing: t => Math.min(1, 1.001 - 2 ** (-10 * t)),
     wheelMultiplier: 0.7,
-    syncTouch: true,
-    touchMultiplier: 0.8,
   }) : null;
   requestUpdate();
 }
