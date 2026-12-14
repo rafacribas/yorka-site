@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+
+@font-face {
+  font-family: Walter;
+  src: url('media/fonts/walter-neue-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Walter;
+  src: url('media/fonts/walter-neue-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: Walter, Arial, Helvetica, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+a[href]:focus-visible { outline: 2px solid; outline-offset: 5px; }
+
+.brand { font-size: clamp(12px, 1.1vw, 20px); font-weight: 700; }
+
+.lookbook-header { padding: clamp(24px, 4.5vw, 80px) 5.3vw 7.8vw; }
+.lookbook-header nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.lookbook-header nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.back { justify-self: start; font-size: clamp(28px, 2.8vw, 44px); line-height: 1; }
+.shop { justify-self: end; font-size: clamp(14px, 1.45vw, 24px); }
+.lookbook-header h1 { margin: 9vw auto 0; text-align: center; font-size: clamp(12px, 1.4vw, 24px); font-weight: 400; line-height: 1.4; }
+.lookbook-header h1 span { white-space: nowrap; }
+
+.lookbook {
+  width: 73.6%;
+  margin-inline: auto;
+  padding-block: 5.2vw 0;
+  display: grid;
+  gap: 5.2vw;
+}
+
+figure { position: relative; margin: 0; min-width: 0; }
+img { display: block; width: 100%; height: auto; }
+
+.spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5.2vw;
+}
+
+.portrait { width: 46.47%; justify-self: center; }
+
+.interlude {
+  margin: 0;
+  padding-block: 19vw;
+  font-size: clamp(10px, 1.08vw, 18px);
+  line-height: 1.2;
+}
+
+.drawing {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sun { width: 18.5%; top: 28%; right: -8%; }
+.bird { width: 25%; top: -5.5%; left: -1.5%; }
+.lookbook-footer { padding: 10.4vw 6.5vw 5.2vw; text-align: center; }
+.closing-drawing { position: relative; width: clamp(64px, 9.86vw, 192px); margin: 0 auto clamp(36px, 5.2vw, 90px); }
+.fisherman { position: relative; width: 100%; }
+.credits { max-width: 1000px; margin-inline: auto; font-size: clamp(10px, .8vw, 14px); line-height: 1.5; }
+.credits p { margin: 0 0 1.2em; text-wrap: balance; }
+.credits span { text-decoration: underline; text-underline-offset: 2px; }
+.edition-index { margin: clamp(40px, 5.2vw, 90px) auto 24px; font: 700 clamp(10px, 1vw, 16px)/1 monospace; white-space: pre; }
+.lookbook-footer > .brand { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 600px) {
+  .lookbook-header { padding-bottom: 24px; }
+  .lookbook-header h1 span { display: block; }
+  .lookbook-footer { padding-bottom: 32px; }
+  .interlude { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing { will-change: auto; }
+}
