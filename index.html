@@ -85,6 +85,12 @@
       text-underline-offset: 4px;
     }
 
+    nav a[aria-disabled="true"] {
+      opacity: .4;
+      text-decoration: none;
+      pointer-events: none;
+    }
+
     a:focus-visible, button:focus-visible {
       outline: 2px solid currentColor;
       outline-offset: 6px;
