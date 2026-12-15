@@ -88,7 +88,7 @@
     nav a[aria-disabled="true"] {
       opacity: .4;
       text-decoration: none;
-      pointer-events: none;
+      cursor: default;
     }
 
     a:focus-visible, button:focus-visible {
@@ -151,6 +151,7 @@
       opacity: 1;
     }
   </style>
+  <script src="shop.js" defer></script>
 </head>
 <body>
   <main>
@@ -163,7 +164,7 @@
     <button id="playback" type="button" aria-label="Play background video" data-paused="true" hidden></button>
     <nav aria-label="Collection">
       <a href="/lookbook">LOOKBOOK</a>
-      <a role="link" aria-disabled="true">SHOP</a>
+      <a role="button" tabindex="0" aria-disabled="true">SHOP</a>
     </nav>
   </main>
   <script>
